@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NameValue - 名付けオークション</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; }
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* アニメーション用 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+    <script>
+        // 送信完了時の動作制御
+        let submitted = false;
+        function showThanks() {
+            submitted = true;
+            // 少し待ってからメッセージを切り替え（送信処理の確実性を高めるため）
+            setTimeout(() => {
+                const formContent = document.getElementById('form-content');
+                const thanksMessage = document.getElementById('thanks-message');
+                
+                if(formContent && thanksMessage) {
+                    formContent.style.display = 'none';
+                    thanksMessage.classList.remove('hidden');
+                }
+            }, 500); // 0.5秒後に切り替え
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="w-full py-6 px-6 bg-white shadow-sm fixed top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter">Name<span class="text-indigo-600">Value</span></div>
+            <a href="#pre-register" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-full font-medium transition duration-300 text-sm">
+                事前登録する
+            </a>
+        </div>
+    </header>
+
+    <section class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-6">Coming Soon</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                そのセンス、<br><span class="gradient-text">買い取ります。</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 leading-relaxed">
+                あなたの言葉が価値になる。「名付けオークション」誕生。<br>
+                画像や動画に最高のタイトルをつけて、ポイントを競り落とそう。
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#pre-register" class="bg-indigo-600 hover:bg-indigo-700 text-white text-lg px-8 py-4 rounded-lg font-bold shadow-lg transition duration-300">
+                    事前登録して最新情報を受け取る
+                </a>
+            </div>
+            
+            <div class="mt-16 relative mx-auto max-w-3xl">
+                <div class="bg-white p-4 rounded-xl shadow-2xl border border-gray-100 transform rotate-1 hover:rotate-0 transition duration-500">
+                    <div class="h-64 bg-gray-200 rounded-lg flex items-center justify-center mb-4 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-gray-100 to-gray-300"></div>
+                        <span class="text-gray-400 relative z-10 text-center"><i class="fas fa-image fa-3x mb-2"></i><br>User uploaded content</span>
+                    </div>
+                    <div class="space-y-3 text-left">
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <span class="font-bold text-lg">入札中の名前:</span>
+                            <span class="text-sm text-gray-500">残り時間: 10分</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-indigo-50 p-3 rounded border border-indigo-100">
+                            <span class="font-medium">「月曜日の憂鬱を吹き飛ばす猫」</span>
+                            <span class="font-bold text-indigo-600">+500 Pt <i class="fas fa-crown ml-1"></i></span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 text-gray-500">
+                            <span>「虚無を見つめるキャット」</span>
+                            <span>+120 Pt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">
+                言葉で遊んで、<br>報酬を手に入れる仕組み
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">1. 投稿する</h3>
+                    <p class="text-gray-600">
+                        名前をつけてほしい画像や動画をアップロード。<br>
+                        ポイントを用意して、最高のセンスを募集しましょう。
+                    </p>
+                </div>
+
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100">
+                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">2. 入札する（名付ける）</h3>
+                    <p class="text-gray-600">
+                        あなたのセンスでタイトルや名前を投稿。<br>
+                        「いいね」や評価が高い名前がオークションをリードします。
+                    </p>
+                </div>
+
+                <div class="text-center p-6 rounded-2xl hover:shadow-xl transition duration-300 border border-transparent hover:border-gray-100">
+                    <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">3. 落札＆ポイントGET</h3>
+                    <p class="text-gray-600">
+                        投稿者が最も気に入った名前を「落札」。<br>
+                        選ばれた名付け親はポイントを獲得できます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12">こんなシーンで使えます</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-3">🐶</div>
+                    <div class="font-bold text-gray-700">ペットの写真</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-3">🎨</div>
+                    <div class="font-bold text-gray-700">イラスト・作品</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-3">🛍️</div>
+                    <div class="font-bold text-gray-700">商品ネーミング</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition">
+                    <div class="text-4xl mb-3">😂</div>
+                    <div class="font-bold text-gray-700">大喜利・ネタ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pre-register" class="py-24 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-64 h-64 rounded-full bg-indigo-600 blur-3xl"></div>
+            <div class="absolute top-1/2 right-0 w-96 h-96 rounded-full bg-purple-600 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                リリース時に通知を受け取る
+            </h2>
+            <p class="text-gray-400 mb-10">
+                開発の進捗や、ベータ版テストのご案内をお送りします。<br>
+                いち早く参加して、ポイント獲得のチャンスを広げましょう。
+            </p>
+            
+            <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {window.location='#'}"></iframe>
+
+            <div id="form-container" class="w-full max-w-md mx-auto">
+                <form id="form-content" 
+                      action="https://docs.google.com/forms/d/e/1FAIpQLScOyjiL5Z3CixFwsR9xgb2gphZIWlz1TYAvarbHaJmHnRQy-Q/formResponse" 
+                      method="post" 
+                      target="hidden_iframe" 
+                      onsubmit="showThanks()"
+                      class="flex flex-col sm:flex-row gap-3">
+                    
+                    <input type="email" 
+                           name="entry.1795080183" 
+                           placeholder="メールアドレスを入力" 
+                           required 
+                           class="flex-1 px-5 py-3 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 border-0 placeholder-gray-500">
+                           
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-lg transition duration-300 shadow-lg cursor-pointer whitespace-nowrap">
+                        登録する
+                    </button>
+                </form>
+
+                <div id="thanks-message" class="hidden text-center bg-indigo-800 bg-opacity-80 border border-indigo-500 text-white p-6 rounded-lg animate-fade-in backdrop-blur-sm">
+                    <p class="font-bold text-xl mb-2 flex items-center justify-center"><i class="fas fa-check-circle text-green-400 mr-2"></i>登録完了</p>
+                    <p class="text-indigo-100 text-sm">ありがとうございます！リリース情報をお待ちください。</p>
+                </div>
+            </div>
+
+            <p class="text-xs text-gray-500 mt-6">※ご入力いただいたメールアドレスは、本サービスの通知以外には使用しません。</p>
+        </div>
+    </section>
+
+    <footer class="bg-gray-950 text-gray-400 py-10 text-center text-sm">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-bold text-gray-200 text-lg">NameValue</span>
+            </div>
+            <div class="flex gap-6 mb-4 md:mb-0">
+                <a href="#" class="hover:text-white transition">利用規約</a>
+                <a href="#" class="hover:text-white transition">プライバシーポリシー</a>
+                <a href="#" class="hover:text-white transition">お問い合わせ</a>
+            </div>
+            <p>&copy; 2025 NameValue Project.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
